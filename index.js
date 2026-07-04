@@ -1,47 +1,29 @@
-class knight{
-    constructor (node, firstNode, secondNode){
-        this.node = node;
-        this.firstNode= firstNode;
-        this.secondNode = secondNode;
-
-    }
-}
-
-class knightMovement{
-    constructor(){
-        this.vertex = null;
-
-    }
-
-    createBoard(){
-    //Create a Chess Board 
-        let Board = [];
-        for (let i =0; i < 8; i++){
-            let row = new Array()
-            for (let j = 0; j < 8; j++){
-                let inner = new Array(j,i)
-                row.push(inner)
-        }
-        Board.push(row)
-    }
-    return Board
-
-}
-
-getknightmoves(row, col){
+function getknightmoves(row, col){
+    //checks the next node for the knights 8 position movement//
     const offsets = [
         [2,1],[2,-1],[-2,1], [-2,-1],
         [1,2],[1,-2], [-1,2],[-1,-2]
     ];
-    return offsets
-        .map(([dr,cr ]) => [row+dr, col + cr])
-        .filter(([row, c]) => r >= 0 && r < 8 && c >= 0 && c < 8);
+    let nextNode = offsets.map(([dr,dc ]) => [row+dr, col + dc])  
+    let validNode = []
+    for (const items of nextNode){
+         if ((items[0] < 0) || (items [0] > 7) || (items[1] <0) || (items[1]> 7)){
+               continue
+            }
+            else{
+                validNode.push(items)
+            }
+        }
+        return validNode
 
 }
 
+function checkValidPosition(pos){
+    //to check if position is an array 
+   if(Array.isArray(pos) && pos.length === 2){
+    return pos
+   }
+   return `${pos} is not a valid array`
 }
-
-
-
 
 
